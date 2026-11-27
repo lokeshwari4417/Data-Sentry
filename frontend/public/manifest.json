@@ -1,0 +1,16 @@
+{
+  "short_name": "DataSentry",
+  "name": "DataSentry – Personal Data Protection Platform",
+  "description": "Protect Your Data Before You Share. On-device sensitive data detection and permanent redaction.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#F8FAFC",
+  "theme_color": "#2563EB",
+  "display": "standalone"
+}

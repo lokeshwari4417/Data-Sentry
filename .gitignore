@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/venv/
+backend/.pytest_cache/
+*.db
+test_*.db
+
+# Node.js
+node_modules/
+frontend/dist/
+frontend/.tmp/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Application Storage & Uploads
+backend/storage/uploads/*
+backend/storage/processed/*
+backend/storage/reports/*
+!backend/storage/uploads/.gitkeep
+!backend/storage/processed/.gitkeep
+!backend/storage/reports/.gitkeep
+
+# Environment & IDE
+.env
+.env.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

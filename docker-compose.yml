@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: datasentry-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-datasentry}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-datasentry_secure_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-datasentry_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datasentry -d datasentry_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: datasentry-backend
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://datasentry:datasentry_secure_2026@db:5432/datasentry_db
+      - SECRET_KEY=${SECRET_KEY:-datasentry_production_super_secret_jwt_key_2026}
+      - STORAGE_DIR=/app/storage
+      - TESSERACT_CMD=/usr/bin/tesseract
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_storage:/app/storage
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: datasentry-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  postgres_data:
+  backend_storage:
