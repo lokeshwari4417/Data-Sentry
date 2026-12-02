@@ -65,6 +65,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { label: 'My Documents', path: '/documents', icon: FolderArchive },
     { label: 'Redaction History', path: '/history', icon: History },
     { label: 'Reports', path: '/reports', icon: FileText },
+    { label: 'Storage Manager', path: '/storage', icon: HardDrive },
     { label: 'Settings', path: '/settings', icon: Settings },
   ];
 
@@ -158,9 +159,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {!collapsed ? (
             <div className="space-y-2">
               {/* Storage breakdown card */}
-              <div className="p-3 rounded-xl bg-white border border-[#E2E8F0] shadow-2xs">
+              <NavLink 
+                to="/storage"
+                onClick={onClose}
+                className="block p-3 rounded-xl bg-white border border-[#E2E8F0] shadow-2xs hover:border-blue-300 hover:shadow-xs transition-all group"
+              >
                 <div className="flex items-center justify-between text-xs text-[#64748B] mb-1.5">
-                  <span className="flex items-center gap-1.5 font-medium text-[#0F172A]">
+                  <span className="flex items-center gap-1.5 font-medium text-[#0F172A] group-hover:text-blue-600 transition-colors">
                     <HardDrive className="w-3.5 h-3.5 text-blue-600" />
                     Local Vault
                   </span>
@@ -176,9 +181,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </div>
                 <p className="text-[11px] text-[#64748B] mt-1.5 flex justify-between">
                   <span>{storageInfo.total_files} file{storageInfo.total_files === 1 ? '' : 's'} stored</span>
-                  <span className="text-emerald-600 font-medium">On-Device</span>
+                  <span className="text-emerald-600 font-medium">Manage &gt;</span>
                 </p>
-              </div>
+              </NavLink>
 
               {/* Version & Status */}
               <div className="flex items-center justify-between px-1 text-[11px] text-[#64748B]">

@@ -141,3 +141,63 @@ export interface UserSettings {
   auto_verify_after_redaction?: boolean;
   mask_logs?: boolean;
 }
+
+export interface StorageItem {
+  id: string;
+  filename: string;
+  stored_filename: string;
+  file_type: string;
+  file_size: number;
+  file_size_formatted: string;
+  upload_date: string;
+  sha256: string;
+  category: 'GENUINE' | 'DUPLICATE' | 'DUMMY_SAMPLE' | 'TEMPORARY' | 'ORPHANED';
+  reason: string;
+  is_safe_to_delete: boolean;
+  is_original: boolean;
+  is_duplicate: boolean;
+  duplicate_of_id?: string | null;
+  duplicate_of_name?: string | null;
+  duplicates_count: number;
+}
+
+export interface StorageScanResponse {
+  total_documents: number;
+  genuine_documents: number;
+  dummy_documents: number;
+  duplicate_documents: number;
+  temporary_files: number;
+  orphaned_files: number;
+  total_storage_bytes: number;
+  total_storage_mb: number;
+  total_storage_formatted: string;
+  recoverable_bytes: number;
+  recoverable_mb: number;
+  recoverable_formatted: string;
+  items: StorageItem[];
+}
+
+export interface RemovedItemDetail {
+  id: string;
+  filename: string;
+  category: string;
+  bytes_recovered: number;
+}
+
+export interface CleanupResponse {
+  success: boolean;
+  message: string;
+  files_scanned: number;
+  duplicates_removed: number;
+  dummy_removed: number;
+  temp_removed: number;
+  orphaned_removed: number;
+  total_removed: number;
+  storage_recovered_bytes: number;
+  storage_recovered_mb: number;
+  storage_recovered_formatted: string;
+  remaining_documents: number;
+  remaining_storage_mb: number;
+  remaining_storage_formatted: string;
+  removed_items: RemovedItemDetail[];
+}

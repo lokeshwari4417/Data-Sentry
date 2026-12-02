@@ -59,6 +59,7 @@ class SingleUserQASuite:
         self.test_permanent_redaction()
         self.test_forensic_verification()
         self.test_downloads_and_reports()
+        self.test_storage_manager()
         self.test_backup_and_cleanup()
         self.test_audit_trail()
         self.test_document_deletion()
@@ -320,6 +321,34 @@ class SingleUserQASuite:
             )
         except Exception as e:
             self.record("Document & Report Downloads", False, str(e))
+
+    def test_storage_manager(self):
+        try:
+            # 1. Scan storage
+            r = requests.get(f"{BASE_URL}/storage/scan", timeout=10)
+            scan_passed = r.status_code == 200
+            data = r.json()
+            fields_present = all(k in data for k in [
+                "total_documents", "genuine_documents", "dummy_documents", 
+                "duplicate_documents", "items", "recoverable_bytes"
+            ])
+            
+            # Check item properties
+            items_valid = True
+            for item in data.get("items", []):
+                if not all(k in item for k in ["id", "filename", "sha256", "category", "is_safe_to_delete"]):
+                    items_valid = False
+                    break
+
+            self.record(
+                "Storage Manager & Duplicate Engine",
+                scan_passed and fields_present and items_valid,
+                f"Audited {data.get('total_documents', 0)} files, Genuine: {data.get('genuine_documents', 0)}, "
+                f"Duplicates: {data.get('duplicate_documents', 0)}, Dummies: {data.get('dummy_documents', 0)}, "
+                f"Recoverable: {data.get('recoverable_formatted', '0 B')}"
+            )
+        except Exception as e:
+            self.record("Storage Manager & Duplicate Engine", False, str(e))
 
     def test_backup_and_cleanup(self):
         try:

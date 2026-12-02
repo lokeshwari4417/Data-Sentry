@@ -8,6 +8,7 @@ from app.api.v1 import (
     dashboard,
     audit,
     settings,
+    storage_manager,
 )
 
 api_router = APIRouter()
@@ -19,3 +20,4 @@ api_router.include_router(reports.router)
 api_router.include_router(dashboard.router)
 api_router.include_router(audit.router)
 api_router.include_router(settings.router)
+api_router.include_router(storage_manager.router)

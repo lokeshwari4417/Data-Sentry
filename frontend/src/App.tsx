@@ -11,6 +11,7 @@ import { VerificationPage } from './pages/VerificationPage';
 import { ReportsPage } from './pages/ReportsPage';
 import { AuditPage } from './pages/AuditPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { StorageManagerPage } from './pages/StorageManagerPage';
 
 export function App() {
   return (
@@ -28,6 +29,7 @@ export function App() {
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/history" element={<AuditPage />} />
           <Route path="/audit" element={<AuditPage />} />
+          <Route path="/storage" element={<StorageManagerPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Route>
 
